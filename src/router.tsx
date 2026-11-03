@@ -20,6 +20,7 @@ const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'));
 const Nosotros = lazy(() => import('./pages/Nosotros'));
 const Envios = lazy(() => import('./pages/Envios'));
 const Contacto = lazy(() => import('./pages/Contacto'));
+const Colgados = lazy(() => import('./pages/Colgados'));
 
 // Admin pages (lazy)
 const AdminLogin = lazy(() => import('./pages/admin/Login'));
@@ -32,6 +33,7 @@ const AdminStock = lazy(() => import('./pages/admin/Stock'));
 const AdminOrders = lazy(() => import('./pages/admin/Orders'));
 const AdminOrderDetail = lazy(() => import('./pages/admin/OrderDetail'));
 const AdminConfig = lazy(() => import('./pages/admin/SiteConfig'));
+const AdminColgados = lazy(() => import('./pages/admin/Colgados'));
 
 function PublicLayout() {
   const { pathname } = useLocation();
@@ -80,6 +82,7 @@ const router = createBrowserRouter([
       { path: 'nosotros', element: <Suspense fallback={<Loading />}><Nosotros /></Suspense> },
       { path: 'envios', element: <Suspense fallback={<Loading />}><Envios /></Suspense> },
       { path: 'contacto', element: <Suspense fallback={<Loading />}><Contacto /></Suspense> },
+      { path: 'colgados', element: <Suspense fallback={<Loading />}><Colgados /></Suspense> },
     ],
   },
   { path: '/admin/login', element: <Suspense fallback={<Loading />}><AdminLogin /></Suspense> },
@@ -96,6 +99,7 @@ const router = createBrowserRouter([
           { path: 'productos/:id', element: <Suspense fallback={<Loading />}><AdminProductForm /></Suspense> },
           { path: 'categorias', element: <Suspense fallback={<Loading />}><AdminCategories /></Suspense> },
           { path: 'banners', element: <Suspense fallback={<Loading />}><AdminBanners /></Suspense> },
+          { path: 'colgados', element: <Suspense fallback={<Loading />}><AdminColgados /></Suspense> },
           { path: 'stock', element: <Suspense fallback={<Loading />}><AdminStock /></Suspense> },
           { path: 'ordenes', element: <Suspense fallback={<Loading />}><AdminOrders /></Suspense> },
           { path: 'ordenes/:id', element: <Suspense fallback={<Loading />}><AdminOrderDetail /></Suspense> },

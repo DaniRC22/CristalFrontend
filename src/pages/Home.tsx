@@ -7,6 +7,7 @@ import { useCategories } from '../hooks/useCategories';
 import BannerSlider from '../components/home/BannerSlider';
 import CategoryGrid from '../components/home/CategoryGrid';
 import FeaturedProducts from '../components/home/FeaturedProducts';
+import HangingSystemsTeaser from '../components/home/HangingSystemsTeaser';
 import InstallmentsNotice from '../components/common/InstallmentsNotice';
 
 const benefits = [
@@ -71,6 +72,8 @@ export default function Home() {
       </section>
 
       <CategoryGrid categories={categories} />
+
+      <HangingSystemsTeaser />
 
       {featuredProducts.length > 0 && (
         <FeaturedProducts products={featuredProducts} />

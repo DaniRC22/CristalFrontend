@@ -6,6 +6,7 @@ import logo from '../../assets/Logo.jpeg';
 const navLinks = [
   ['/productos', 'Productos'],
   ['/categorias', 'Categorías'],
+  ['/colgados', 'Sistema de colgados'],
   ['/nosotros', 'Nosotros'],
   ['/envios', 'Envíos'],
   ['/contacto', 'Contacto'],

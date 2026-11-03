@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import {
-  LayoutDashboard, Package, Tag, Image, BarChart2, ShoppingBag, Settings, LogOut,
+  LayoutDashboard, Package, Tag, Image, Images, BarChart2, ShoppingBag, Settings, LogOut,
 } from 'lucide-react';
 
 const navItems = [
@@ -9,6 +9,7 @@ const navItems = [
   { to: '/admin/productos', label: 'Productos', icon: Package },
   { to: '/admin/categorias', label: 'Categorías', icon: Tag },
   { to: '/admin/banners', label: 'Banners', icon: Image },
+  { to: '/admin/colgados', label: 'Sistema de colgados', icon: Images },
   { to: '/admin/stock', label: 'Stock', icon: BarChart2 },
   { to: '/admin/ordenes', label: 'Órdenes', icon: ShoppingBag },
   { to: '/admin/config', label: 'Configuración', icon: Settings },

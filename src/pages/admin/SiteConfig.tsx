@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Check } from 'lucide-react';
@@ -15,7 +15,8 @@ const fields = [
 
 export default function AdminSiteConfig() {
   const queryClient = useQueryClient();
-  const [config, setConfig] = useState<SiteConfig>({} as SiteConfig);
+  // Solo guarda lo que el usuario editó; el resto se lee directo de `data`
+  const [edits, setEdits] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
 
   const { data, isLoading } = useQuery<SiteConfig>({
@@ -23,12 +24,13 @@ export default function AdminSiteConfig() {
     queryFn: () => api.get('/api/admin/config').then((r) => r.data),
   });
 
-  useEffect(() => { if (data) setConfig(data); }, [data]);
+  const valueOf = (key: string) => edits[key] ?? data?.[key] ?? '';
 
   const mutation = useMutation({
     mutationFn: (body: SiteConfig) => api.put('/api/admin/config', body),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['site-config'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-config'] });
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
     },
@@ -36,7 +38,7 @@ export default function AdminSiteConfig() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    mutation.mutate(config);
+    mutation.mutate(Object.fromEntries(fields.map(({ key }) => [key, valueOf(key)])) as SiteConfig);
   };
 
   if (isLoading) return <div className="p-6 text-sm text-gray-400">Cargando...</div>;
@@ -51,7 +53,7 @@ export default function AdminSiteConfig() {
         {fields.map(({ key, label, placeholder }) => (
           <div key={key}>
             <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-            <input value={config[key] ?? ''} onChange={(e) => setConfig(p => ({ ...p, [key]: e.target.value }))}
+            <input value={valueOf(key)} onChange={(e) => setEdits(p => ({ ...p, [key]: e.target.value }))}
               placeholder={placeholder} className={inputClass} />
           </div>
         ))}
