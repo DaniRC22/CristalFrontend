@@ -175,3 +175,18 @@ export interface CheckoutState {
   } | null;
   notes: string;
 }
+
+export type ColgadoFeature = {
+  title: string;
+  detail: string;
+};
+
+export type Colgado = {
+  id: number;
+  title: string;
+  subtitle: string | null;
+  features: ColgadoFeature[];
+  images: string[];
+  order?: number;
+  active?: boolean;
+};
