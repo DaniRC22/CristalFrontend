@@ -1,16 +1,17 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { hangingExamples } from '../colgados/hangingExamples';
 import ExampleImage from '../colgados/ExampleImage';
-import { useSiteConfig } from '../../hooks/useBanners';
+import { useColgados } from '../../hooks/useColgados';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
 export default function HangingSystemsTeaser() {
-  const { data: config } = useSiteConfig();
-  const photos = hangingExamples
-    .map((ex) => ({ key: ex.key, title: ex.title, image: config?.[ex.key] }))
-    .filter((ex): ex is typeof ex & { image: string } => !!ex.image);
+  const { data: colgados = [] } = useColgados();
+  // Primera foto de cada bloque, hasta 3
+  const photos = colgados
+    .filter((c) => c.images.length > 0)
+    .slice(0, 3)
+    .map((c) => ({ key: c.id, title: c.title, image: c.images[0] }));
 
   return (
     <section className="bg-gray-50 border-y border-gray-100">

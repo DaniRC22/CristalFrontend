@@ -1,9 +1,10 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
+import { Check } from 'lucide-react';
 import { useSiteConfig } from '../hooks/useBanners';
+import { useColgados } from '../hooks/useColgados';
 import { trackWhatsAppClick } from '../lib/analytics';
-import { hangingExamples } from '../components/colgados/hangingExamples';
-import ExampleImage from '../components/colgados/ExampleImage';
+import ImageCarousel from '../components/colgados/ImageCarousel';
 
 const FALLBACK_NUMBER = '541154081774';
 
@@ -18,17 +19,18 @@ function WaIcon() {
   );
 }
 
+
 export default function Colgados() {
   const { data: config } = useSiteConfig();
+  const { data: colgados = [], isLoading } = useColgados();
   const number = (config?.whatsapp ?? FALLBACK_NUMBER).replace(/\D/g, '');
 
+  // El mensaje incluye el título del bloque para saber qué modelo le interesa al cliente
   const waLink = (title: string) =>
-    `https://wa.me/${number}?text=${encodeURIComponent(`Hola! Quiero pedir un presupuesto para un ${title.toLowerCase()}.`)}`;
+    `https://wa.me/${number}?text=${encodeURIComponent(`Hola! Quiero pedir un presupuesto para el "${title}".`)}`;
 
-  // Solo se muestran los ejemplos que tienen foto cargada desde el admin
-  const examples = hangingExamples
-    .map((ex) => ({ ...ex, image: config?.[ex.key] }))
-    .filter((ex): ex is typeof ex & { image: string } => !!ex.image);
+  // Solo se muestran los bloques con al menos una foto
+  const blocks = colgados.filter((c) => c.images.length > 0);
 
   return (
     <>
@@ -60,45 +62,65 @@ export default function Colgados() {
           </p>
         </motion.div>
 
-        <div className="space-y-12 md:space-y-16">
-          {examples.map((ex, i) => (
-            <motion.div
-              key={ex.key}
+        {isLoading && <p className="text-sm text-gray-400">Cargando...</p>}
+
+        <div className="space-y-16 md:space-y-24">
+          {blocks.map((block, i) => (
+            <motion.section
+              key={block.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, ease }}
-              className="grid md:grid-cols-2 gap-6 md:gap-12 items-center"
+              className="grid md:grid-cols-2 gap-8 md:gap-16 items-center"
             >
-              <div
-                className={`group relative overflow-hidden rounded-2xl bg-gray-100 aspect-[4/3] ${
-                  i % 2 === 1 ? 'md:order-2' : ''
-                }`}
-              >
-                <ExampleImage src={ex.image} alt={ex.title} />
+              <div className={i % 2 === 1 ? 'md:order-2' : ''}>
+                <ImageCarousel images={block.images} alt={block.title} />
               </div>
 
               <div>
                 <div className="w-8 h-px mb-4" style={{ backgroundColor: '#d4a843' }} />
                 <h2
-                  className="text-2xl md:text-3xl text-gray-900"
+                  className="text-3xl md:text-4xl text-gray-900 uppercase tracking-wide"
                   style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontWeight: 400 }}
                 >
-                  {ex.title}
+                  {block.title}
                 </h2>
-                <p className="text-gray-500 mt-3 mb-6">{ex.desc}</p>
+
+                {block.subtitle && (
+                  <p className="mt-5 text-sm font-semibold tracking-[0.2em] uppercase text-gray-500">
+                    {block.subtitle}
+                  </p>
+                )}
+
+                {block.features.length > 0 && (
+                  <ul className="mt-5 space-y-4">
+                    {block.features.map((f, j) => (
+                      <li key={j} className="flex gap-3">
+                        <span className="mt-0.5 flex-none w-5 h-5 rounded-full bg-gray-900 text-white flex items-center justify-center">
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        <div>
+                          {f.title && <p className="font-medium text-gray-900 uppercase tracking-wide text-sm">{f.title}</p>}
+                          {f.detail && <p className="text-gray-500 text-sm mt-1">{f.detail}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
                 <a
-                  href={waLink(ex.title)}
+                  href={waLink(block.title)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick('presupuesto_colgados')}
-                  className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors"
+                  className="mt-8 inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors uppercase tracking-wide text-sm"
                 >
                   <WaIcon />
-                  Pedir presupuesto
+                  Solicitar presupuesto
                 </a>
               </div>
-            </motion.div>
+            </motion.section>
           ))}
         </div>
 
