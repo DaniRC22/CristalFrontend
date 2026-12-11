@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
 import { useSiteConfig } from '../hooks/useBanners';
 import { useColgados } from '../hooks/useColgados';
 import { trackWhatsAppClick } from '../lib/analytics';
@@ -64,64 +63,77 @@ export default function Colgados() {
 
         {isLoading && <p className="text-sm text-gray-400">Cargando...</p>}
 
-        <div className="space-y-16 md:space-y-24">
-          {blocks.map((block, i) => (
-            <motion.section
-              key={block.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease }}
-              className="grid md:grid-cols-2 gap-8 md:gap-16 items-center"
-            >
-              <div className={i % 2 === 1 ? 'md:order-2' : ''}>
-                <ImageCarousel images={block.images} alt={block.title} />
-              </div>
+        <div className="space-y-20 md:space-y-28">
+          {blocks.map((block, i) => {
+            const reversed = i % 2 === 1;
+            return (
+              <motion.section
+                key={block.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, ease }}
+                className="grid md:grid-cols-12 gap-8 md:gap-12 items-center"
+              >
+                <div className={`md:col-span-7 ${reversed ? 'md:order-2' : ''}`}>
+                  <ImageCarousel images={block.images} alt={block.title} />
+                </div>
 
-              <div>
-                <div className="w-8 h-px mb-4" style={{ backgroundColor: '#d4a843' }} />
-                <h2
-                  className="text-3xl md:text-4xl text-gray-900 uppercase tracking-wide"
-                  style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontWeight: 400 }}
-                >
-                  {block.title}
-                </h2>
+                <div className="md:col-span-5">
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-5xl leading-none"
+                      style={{ color: '#d4a843', fontFamily: 'Cormorant Garamond, Georgia, serif', fontWeight: 300 }}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex-1 h-px bg-gray-200" />
+                  </div>
 
-                {block.subtitle && (
-                  <p className="mt-5 text-sm font-semibold tracking-[0.2em] uppercase text-gray-500">
-                    {block.subtitle}
-                  </p>
-                )}
+                  <h2
+                    className="mt-4 text-3xl md:text-4xl text-gray-900 leading-tight"
+                    style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontWeight: 300 }}
+                  >
+                    {block.title}
+                  </h2>
 
-                {block.features.length > 0 && (
-                  <ul className="mt-5 space-y-4">
-                    {block.features.map((f, j) => (
-                      <li key={j} className="flex gap-3">
-                        <span className="mt-0.5 flex-none w-5 h-5 rounded-full bg-gray-900 text-white flex items-center justify-center">
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                        <div>
-                          {f.title && <p className="font-medium text-gray-900 uppercase tracking-wide text-sm">{f.title}</p>}
-                          {f.detail && <p className="text-gray-500 text-sm mt-1">{f.detail}</p>}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  {(block.subtitle || block.features.length > 0) && (
+                    <div className="mt-6">
+                      {block.subtitle && (
+                        <p className="text-[11px] font-semibold tracking-[0.3em] uppercase mb-3" style={{ color: '#d4a843' }}>
+                          {block.subtitle}
+                        </p>
+                      )}
+                      {block.features.length > 0 && (
+                        <dl className="divide-y divide-gray-100 border-y border-gray-100">
+                          {block.features.map((f, j) => (
+                            <div key={j} className="py-3 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4">
+                              <dt className="text-sm font-medium text-gray-900">{f.title}</dt>
+                              <dd className="text-sm text-gray-500">{f.detail}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </div>
+                  )}
 
-                <a
-                  href={waLink(block.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('presupuesto_colgados')}
-                  className="mt-8 inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors uppercase tracking-wide text-sm"
-                >
-                  <WaIcon />
-                  Solicitar presupuesto
-                </a>
-              </div>
-            </motion.section>
-          ))}
+                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a
+                      href={waLink(block.title)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackWhatsAppClick('presupuesto_colgados')}
+                      className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors"
+                    >
+                      <WaIcon />
+                      Pedir presupuesto
+                    </a>
+                    <span className="text-xs text-gray-400">Sin cargo · Te respondemos por WhatsApp</span>
+                  </div>
+                </div>
+              </motion.section>
+            );
+          })}
         </div>
 
         <div className="mt-16 rounded-2xl bg-gray-50 border border-gray-100 p-8 md:p-10 text-center">
