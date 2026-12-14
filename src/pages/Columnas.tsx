@@ -1,9 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { useSiteConfig } from '../hooks/useBanners';
-import { useColgados } from '../hooks/useColgados';
+import { useColumnas } from '../hooks/useColumnas';
 import { trackWhatsAppClick } from '../lib/analytics';
-import ImageCarousel from '../components/colgados/ImageCarousel';
+import ImageCarousel from '../components/columnas/ImageCarousel';
 
 const FALLBACK_NUMBER = '541154081774';
 
@@ -19,9 +19,9 @@ function WaIcon() {
 }
 
 
-export default function Colgados() {
+export default function Columnas() {
   const { data: config } = useSiteConfig();
-  const { data: colgados = [], isLoading } = useColgados();
+  const { data: columnas = [], isLoading } = useColumnas();
   const number = (config?.whatsapp ?? FALLBACK_NUMBER).replace(/\D/g, '');
 
   // El mensaje incluye el título del bloque para saber qué modelo le interesa al cliente
@@ -29,13 +29,13 @@ export default function Colgados() {
     `https://wa.me/${number}?text=${encodeURIComponent(`Hola! Quiero pedir un presupuesto para el "${title}".`)}`;
 
   // Solo se muestran los bloques con al menos una foto
-  const blocks = colgados.filter((c) => c.images.length > 0);
+  const blocks = columnas.filter((c) => c.images.length > 0);
 
   return (
     <>
       <Helmet>
-        <title>Sistema de colgados a medida — Cristal Equipamiento Comercial</title>
-        <meta name="description" content="Sistema de colgados para comercios: para pared o Durlock, en diferentes colores y medidas. Pedí tu presupuesto sin cargo por WhatsApp." />
+        <title>Sistema de columnas a medida — Cristal Equipamiento Comercial</title>
+        <meta name="description" content="Sistemas de exhibición para locales comerciales, ideales para instalación en pared o de piso a pared. Disponibles en diferentes medidas. Pedí tu presupuesto sin cargo por WhatsApp." />
       </Helmet>
 
       <div className="max-w-7xl mx-auto px-4 py-16">
@@ -54,10 +54,10 @@ export default function Colgados() {
             className="text-4xl md:text-5xl text-gray-900"
             style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontWeight: 300 }}
           >
-            Sistema de colgados
+            Sistema de columnas
           </h1>
           <p className="text-gray-500 mt-3 max-w-2xl">
-            Para pared o Durlock, en diferentes colores y medidas. Mirá algunos ejemplos y pedinos un presupuesto sin cargo: te respondemos por WhatsApp.
+            Sistemas de exhibición para locales comerciales, ideales para instalación en pared o de piso a pared. Disponibles en diferentes medidas. Mirá algunos ejemplos y pedinos un presupuesto sin cargo.
           </p>
         </motion.div>
 
@@ -122,7 +122,7 @@ export default function Colgados() {
                       href={waLink(block.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackWhatsAppClick('presupuesto_colgados')}
+                      onClick={() => trackWhatsAppClick('presupuesto_columnas')}
                       className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors"
                     >
                       <WaIcon />
@@ -139,10 +139,10 @@ export default function Colgados() {
         <div className="mt-16 rounded-2xl bg-gray-50 border border-gray-100 p-8 md:p-10 text-center">
           <p className="text-gray-700 mb-5">¿Necesitás otro tipo de sistema o tenés las medidas de tu local? Contanos y te armamos un presupuesto.</p>
           <a
-            href={`https://wa.me/${number}?text=${encodeURIComponent('Hola! Quiero pedir un presupuesto para un sistema de colgados.')}`}
+            href={`https://wa.me/${number}?text=${encodeURIComponent('Hola! Quiero pedir un presupuesto para un sistema de columnas.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick('presupuesto_colgados')}
+            onClick={() => trackWhatsAppClick('presupuesto_columnas')}
             className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors"
           >
             <WaIcon />

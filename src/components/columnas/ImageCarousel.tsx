@@ -7,7 +7,7 @@ interface Props {
   alt: string;
 }
 
-// Galería de un bloque de colgados: foto principal + miniaturas debajo,
+// Galería de un bloque de columnas: foto principal + miniaturas debajo,
 // contador y flechas agrupadas en la esquina. Con una sola foto, sin controles.
 export default function ImageCarousel({ images, alt }: Props) {
   const multiple = images.length > 1;

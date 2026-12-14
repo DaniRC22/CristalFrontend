@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import ExampleImage from '../colgados/ExampleImage';
-import { useColgados } from '../../hooks/useColgados';
+import ExampleImage from '../columnas/ExampleImage';
+import { useColumnas } from '../../hooks/useColumnas';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
-export default function HangingSystemsTeaser() {
-  const { data: colgados = [] } = useColgados();
+export default function ColumnSystemsTeaser() {
+  const { data: columnas = [] } = useColumnas();
   // Primera foto de cada bloque, hasta 3
-  const photos = colgados
+  const photos = columnas
     .filter((c) => c.images.length > 0)
     .slice(0, 3)
     .map((c) => ({ key: c.id, title: c.title, image: c.images[0] }));
@@ -31,21 +31,21 @@ export default function HangingSystemsTeaser() {
             className="text-4xl md:text-5xl text-gray-900"
             style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontWeight: 300 }}
           >
-            Sistema de colgados
+            Sistema de columnas
           </h2>
           <p className="text-gray-500 mt-3 mb-8 max-w-md">
-            Para pared o Durlock, en diferentes colores y medidas. Contanos cómo es tu local y te pasamos un presupuesto sin cargo.
+            Sistemas de exhibición para locales comerciales, ideales para instalación en pared o de piso a pared. Disponibles en diferentes medidas.
           </p>
           <Link
-            to="/colgados"
+            to="/columnas"
             className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-medium px-6 py-3 rounded-full transition-colors"
           >
-            Ver sistema de colgados →
+            Ver sistema de columnas →
           </Link>
         </div>
 
         {photos.length > 0 && (
-          <Link to="/colgados" className={`grid gap-3 md:gap-4 ${photos.length === 1 ? 'grid-cols-1' : photos.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`} aria-label="Ver sistema de colgados">
+          <Link to="/columnas" className={`grid gap-3 md:gap-4 ${photos.length === 1 ? 'grid-cols-1' : photos.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`} aria-label="Ver sistema de columnas">
             {photos.map((ex) => (
               <div key={ex.key} className="group relative overflow-hidden rounded-2xl bg-gray-100 aspect-[3/4]">
                 <ExampleImage src={ex.image} alt={ex.title} />

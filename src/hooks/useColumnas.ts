@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api';
-import type { Colgado } from '../types';
+import type { Columna } from '../types';
 
-export function useColgados() {
-  return useQuery<Colgado[]>({
-    queryKey: ['colgados'],
+export function useColumnas() {
+  return useQuery<Columna[]>({
+    queryKey: ['columnas'],
     queryFn: () => api.get('/api/colgados').then((r) => r.data),
     staleTime: 5 * 60 * 1000,
   });
