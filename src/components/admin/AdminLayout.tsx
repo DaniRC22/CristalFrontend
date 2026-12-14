@@ -9,7 +9,7 @@ const navItems = [
   { to: '/admin/productos', label: 'Productos', icon: Package },
   { to: '/admin/categorias', label: 'Categorías', icon: Tag },
   { to: '/admin/banners', label: 'Banners', icon: Image },
-  { to: '/admin/colgados', label: 'Sistema de colgados', icon: Images },
+  { to: '/admin/columnas', label: 'Sistema de columnas', icon: Images },
   { to: '/admin/stock', label: 'Stock', icon: BarChart2 },
   { to: '/admin/ordenes', label: 'Órdenes', icon: ShoppingBag },
   { to: '/admin/config', label: 'Configuración', icon: Settings },

@@ -176,16 +176,16 @@ export interface CheckoutState {
   notes: string;
 }
 
-export type ColgadoFeature = {
+export type ColumnaFeature = {
   title: string;
   detail: string;
 };
 
-export type Colgado = {
+export type Columna = {
   id: number;
   title: string;
   subtitle: string | null;
-  features: ColgadoFeature[];
+  features: ColumnaFeature[];
   images: string[];
   order?: number;
   active?: boolean;

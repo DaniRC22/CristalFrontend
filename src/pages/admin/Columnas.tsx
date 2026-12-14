@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import type { AxiosError } from 'axios';
 import api from '../../lib/api';
-import type { Colgado, ColgadoFeature } from '../../types';
+import type { Columna, ColumnaFeature } from '../../types';
 
 type ApiError = AxiosError<{ error: string }>;
 
@@ -19,8 +19,8 @@ function errorText(err: ApiError | null) {
 function useInvalidate() {
   const queryClient = useQueryClient();
   return () => {
-    queryClient.invalidateQueries({ queryKey: ['admin-colgados'] });
-    queryClient.invalidateQueries({ queryKey: ['colgados'] });
+    queryClient.invalidateQueries({ queryKey: ['admin-columnas'] });
+    queryClient.invalidateQueries({ queryKey: ['columnas'] });
   };
 }
 
@@ -29,7 +29,7 @@ function useInvalidate() {
 function BlockEditor({
   block, isFirst, isLast, onMove,
 }: {
-  block: Colgado;
+  block: Columna;
   isFirst: boolean;
   isLast: boolean;
   onMove: (dir: -1 | 1) => void;
@@ -39,14 +39,14 @@ function BlockEditor({
 
   const [title, setTitle] = useState(block.title);
   const [subtitle, setSubtitle] = useState(block.subtitle ?? '');
-  const [features, setFeatures] = useState<ColgadoFeature[]>(block.features);
+  const [features, setFeatures] = useState<ColumnaFeature[]>(block.features);
 
   const dirty =
     title !== block.title ||
     subtitle !== (block.subtitle ?? '') ||
     JSON.stringify(features) !== JSON.stringify(block.features);
 
-  const update = useMutation<unknown, ApiError, Partial<Colgado>>({
+  const update = useMutation<unknown, ApiError, Partial<Columna>>({
     mutationFn: (fields) => api.put(`/api/admin/colgados/${block.id}`, fields),
     onSuccess: invalidate,
   });
@@ -77,7 +77,7 @@ function BlockEditor({
     setImages(next);
   };
 
-  const setFeature = (i: number, field: keyof ColgadoFeature, value: string) =>
+  const setFeature = (i: number, field: keyof ColumnaFeature, value: string) =>
     setFeatures((prev) => prev.map((f, j) => (j === i ? { ...f, [field]: value } : f)));
 
   const remaining = MAX_IMAGES - block.images.length;
@@ -236,12 +236,12 @@ function BlockEditor({
 
 // ── Página ──────────────────────────────────────────────────────────────────
 
-export default function AdminColgados() {
+export default function AdminColumnas() {
   const invalidate = useInvalidate();
   const [newTitle, setNewTitle] = useState('');
 
-  const { data: blocks = [], isLoading } = useQuery<Colgado[]>({
-    queryKey: ['admin-colgados'],
+  const { data: blocks = [], isLoading } = useQuery<Columna[]>({
+    queryKey: ['admin-columnas'],
     queryFn: () => api.get('/api/admin/colgados').then((r) => r.data),
   });
 
@@ -265,9 +265,9 @@ export default function AdminColgados() {
 
   return (
     <div className="p-6 max-w-6xl">
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Sistema de colgados</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Sistema de columnas</h1>
       <p className="text-sm text-gray-500 mb-6">
-        Cada bloque se muestra en la página "Sistema de colgados" con sus fotos en carrusel. Los bloques sin fotos u ocultos no se ven en el sitio.
+        Cada bloque se muestra en la página "Sistema de columnas" con sus fotos en carrusel. Los bloques sin fotos u ocultos no se ven en el sitio.
         En el inicio aparece la primera foto de los primeros 3 bloques.
       </p>
 
@@ -279,7 +279,7 @@ export default function AdminColgados() {
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
           maxLength={120}
-          placeholder="Título del nuevo bloque (ej: Sistema de colgado bañado en cobre)"
+          placeholder="Título del nuevo bloque (ej: Sistema de columnas bañado en cobre)"
           className={inputCls}
         />
         <button
